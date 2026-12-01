@@ -1,0 +1,309 @@
+.button-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;   
+  width: 100%;            
+  min-height: 98vh; 
+}
+
+.startGame {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+
+  background: linear-gradient(90deg, #06BFFF 0%, #2D73FF 100%);
+
+  color: #ffffff;
+  font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.3);
+}
+
+.startGame:hover {
+  background: linear-gradient(90deg, #33CCFF 0%, #4785FF 100%);
+}
+
+.game-area {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  min-height: 98vh;
+}
+
+.game-header {
+  margin: 0;
+  padding: 14px 32px;
+  background: linear-gradient(90deg, rgba(42, 71, 94, 0.9) 0%, rgba(27, 40, 56, 0.6) 100%);
+  border-left: 3px solid #66C0F4;
+  border-radius: 2px;
+  color: #FFFFFF;
+  font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.4);
+}
+
+.card-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  width: 100%;
+}
+
+.card {
+  width: min(44vw, 460px);
+  aspect-ratio: 460 / 215;
+  background-color: #2A475E;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid #66C0F4;
+  border-radius: inherit;
+  box-shadow: inset 0 0 12px rgba(102, 192, 244, 0.5), 0 0 12px rgba(102, 192, 244, 0.4);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+.card.winner::before,
+.card.loser::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.card.winner::before {
+  background: rgba(76, 175, 80, 0.45);
+}
+
+.card.loser::before {
+  background: rgba(229, 57, 53, 0.45);
+}
+
+.card-count {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.card.winner .card-count {
+  color: #4CAF50;
+}
+
+.card.loser .card-count {
+  color: #E53935;
+}
+
+.card-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 40px 14px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+  color: #FFFFFF;
+  font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  text-align: left;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.5);
+}
+
+.endGame,
+.submitName,
+.cancelName {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  color: #ffffff;
+  font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.3);
+}
+
+.endGame,
+.cancelName {
+  background: linear-gradient(90deg, #5C6B7A 0%, #3E4B59 100%);
+}
+
+.endGame:hover,
+.cancelName:hover {
+  background: linear-gradient(90deg, #6F7F8F 0%, #4D5C6C 100%);
+}
+
+.submitName {
+  background: linear-gradient(90deg, #06BFFF 0%, #2D73FF 100%);
+}
+
+.submitName:hover {
+  background: linear-gradient(90deg, #33CCFF 0%, #4785FF 100%);
+}
+
+/* Name form popup */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(90vw, 380px);
+  padding: 24px;
+  background: #16202D;
+  border: 1px solid #2A475E;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+  color: #FFFFFF;
+}
+
+.modal-title {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid #66C0F4;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.modal-score {
+  margin: 0;
+  color: #8F98A0;
+  font-size: 15px;
+}
+
+.name-input {
+  padding: 10px 12px;
+  border: 1px solid #2A475E;
+  border-radius: 2px;
+  background: #32414F;
+  color: #FFFFFF;
+  font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  outline: none;
+}
+
+.name-input:focus {
+  border-color: #66C0F4;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Menu screen: start button with the leaderboard below it */
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: min(90vw, 380px);
+}
+
+.leaderboard {
+  width: 100%;
+  padding: 20px;
+  background: #16202D;
+  border: 1px solid #2A475E;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+  color: #FFFFFF;
+}
+
+.leaderboard-title {
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 3px solid #66C0F4;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.leaderboard-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leaderboard-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #2A475E;
+  font-size: 15px;
+}
+
+.leaderboard-list li:last-child {
+  border-bottom: none;
+}
+
+.leaderboard-list .player-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leaderboard-list .player-score {
+  color: #66C0F4;
+  font-weight: 700;
+}
+
+.leaderboard-empty {
+  color: #8F98A0;
+  font-size: 15px;
+  list-style: none;
+}
+
+body {
+  background-color: #1B2838;
+}

@@ -2,8 +2,36 @@
     <head>
         <title>API-Powered Game</title>
         <script src="script.js" defer></script>
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <h1>API-Powered Game</h1>
+        <div class="button-wrapper"> <!-- wrapping my starting menu -->
+            <div class="menu">
+                <button class="startGame">Start Game</button>
+                <section class="leaderboard">
+                    <h2 class="leaderboard-title">Leaderboard</h2>
+                    <ol class="leaderboard-list"></ol> <!-- where the DB entries will go -->
+                </section>
+            </div>
+        </div>
+        <div class="game-area">
+            <h1 class="game-header">Which game has the higher player count?</h1>
+            <div class="card-wrapper"> <!-- place game cards -->
+                <div class="card"></div>
+                <div class="card"></div>
+            </div>
+            <button class="endGame">End Game</button>
+        </div>
+        <div class="modal-overlay" hidden> <!-- save score modal -->
+            <form class="modal" id="nameForm">
+                <h2 class="modal-title">Game Over</h2>
+                <p class="modal-score">Score: <span id="finalScore">0</span></p>
+                <input type="text" id="playerName" class="name-input" placeholder="Enter name" maxlength="20" required>
+                <div class="modal-buttons">
+                    <button type="button" class="cancelName">Cancel</button>
+                    <button type="submit" class="submitName">Submit</button>
+                </div>
+            </form>
+        </div>
     </body>
 </html>
