@@ -1,0 +1,270 @@
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  background: #15171a;
+  color: #e8e6ef;
+}
+
+a {
+  color: #89cff0;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #393e44;
+  background: #212428;
+  color: #e8e6ef;
+}
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: #1d2024;
+  border-bottom: 1px solid #393e44;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #e8e6ef;
+  text-decoration: none;
+}
+
+.nav-links a {
+  margin-left: 18px;
+  text-decoration: none;
+}
+
+.page {
+  flex: 1;
+  width: 900px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.footer {
+  text-align: center;
+  padding: 16px;
+  color: #8a8599;
+  font-size: 14px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.song-card {
+  display: block;
+  padding: 16px;
+  border-radius: 10px;
+  background: #212428;
+  border: 1px solid #393e44;
+  color: #e8e6ef;
+  text-decoration: none;
+}
+
+.song-card:hover {
+  border-color: #89cff0;
+}
+
+.song-card h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.artist {
+  color: #a9a3b8;
+  margin: 0 0 12px;
+}
+
+.card-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  color: #a9a3b8;
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 400px;
+}
+
+.add-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.add-form button,
+.note-form button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #89cff0;
+  color: #15171a;
+}
+
+.add-form button:disabled {
+  background: #555;
+}
+
+.message {
+  color: #ff9b9b;
+  margin: 0;
+}
+
+.song-page h1 {
+  margin-bottom: 4px;
+}
+
+.player {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.no-audio {
+  color: #a9a3b8;
+  font-style: italic;
+}
+
+.timeline {
+  margin: 20px 0;
+}
+
+.timeline-bar {
+  position: relative;
+  height: 40px;
+  border-radius: 8px;
+  background: #2a2e33;
+  cursor: pointer;
+}
+
+.timeline-played {
+  height: 100%;
+  border-radius: 8px;
+  background: #2b4a5c;
+}
+
+.marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #15171a;
+  background: #89cff0;
+  padding: 0;
+}
+
+.marker.active {
+  background: #ffd166;
+}
+
+.timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #a9a3b8;
+  margin-top: 4px;
+}
+
+.note-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.note-input {
+  flex: 1;
+}
+
+.time-input {
+  width: 70px;
+}
+
+.note-form .message {
+  width: 100%;
+}
+
+.note-list {
+  list-style: none;
+  padding: 0;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: #212428;
+  border: 1px solid #393e44;
+}
+
+.note.active {
+  border-color: #ffd166;
+}
+
+.note-time {
+  background: none;
+  border: none;
+  color: #89cff0;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.note-text {
+  flex: 1;
+}
+
+.remove {
+  border: 1px solid #393e44;
+  border-radius: 6px;
+  background: #2a2e33;
+  color: #e8e6ef;
+  padding: 4px 8px;
+}
+
+.delete-song {
+  margin-top: 24px;
+  border: 1px solid #a33;
+  border-radius: 6px;
+  background: none;
+  color: #ff9b9b;
+  padding: 6px 12px;
+}
+
+.not-found {
+  text-align: center;
+  margin-top: 60px;
+}
